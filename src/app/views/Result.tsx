@@ -10,7 +10,7 @@ import { router } from '../../router'
 import { locksParam, toggleLock } from '../../state/locks'
 import { toggleSaved } from '../../state/saved'
 import { haptic } from '../../stage/haptics'
-import { shareCharacter } from '../characterText'
+import { shareCharacter, shareUrl } from '../characterText'
 import { debugOn, savedTimeline } from '../debugTimeline'
 import { LockIcon, ShareIcon, ShakeIcon, ShuffleIcon, StarIcon } from '../icons'
 import { attributeHead } from '../attributeHead'
@@ -82,7 +82,7 @@ export function Result() {
 
   const share = async () => {
     const lines = (roll.entries ?? []).map((e) => ({ label: (e.attribute && attributeHead(e.attribute)?.label) ?? '', value: e.value ?? '' }))
-    if ((await shareCharacter(roll.name, lines, location.href)) === 'shared') return
+    if ((await shareCharacter(roll.name, lines, shareUrl())) === 'shared') return
     setShared(true)
     setTimeout(() => setShared(false), 1600)
   }

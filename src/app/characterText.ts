@@ -12,9 +12,21 @@ export interface CharacterLine {
 
 export const UNNAMED = '이름 없는 캐릭터'
 
+/**
+ * Where shared links point. A built app may still be running on an old
+ * address (a home-screen install, an old tab), so links always go to the
+ * real domain; only the dev server keeps its own origin.
+ */
+const SHARE_ORIGIN = import.meta.env.DEV ? location.origin : 'https://charaktail.com'
+
+/** This page's path and search on the share origin. */
+export function shareUrl(path: string = location.pathname + location.search): string {
+  return `${SHARE_ORIGIN}${path}`
+}
+
 /** The link that opens this character again — a roll key reproduces all of it. */
 export function characterUrl(key: string): string {
-  return `${location.origin}/result?k=${encodeURIComponent(key)}`
+  return shareUrl(`/result?k=${encodeURIComponent(key)}`)
 }
 
 export function characterPlain(name: string | null | undefined, lines: readonly CharacterLine[]): string {
